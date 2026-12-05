@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Programme de formation – FOR_PF – Formation incendie</title>
+<style>
+  :root {
+    --brand: #1f3a5f;      /* couleur de l'organisme (réglage) */
+    --accent: #e4572e;     /* couleur d'accent (réglage) */
+    --ink: #1d2430;
+    --muted: #5d6675;
+    --line: #d9dee6;
+    --soft: #f3f5f8;
+    --soft-accent: #fdf0eb;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Helvetica, Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.42;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .page { width: 210mm; height: 297mm; position: relative; padding: 14mm 15mm 20mm; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* En-tête */
+  .head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 5mm; border-bottom: 0.6mm solid var(--brand); }
+  .logo { width: 38mm; height: 15mm; border: 0.3mm dashed #b8c0cc; border-radius: 2mm; display: flex; align-items: center; justify-content: center;
+          color: #9aa3b1; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; }
+  .org { text-align: right; font-size: 7.8pt; color: var(--muted); line-height: 1.5; }
+  .org b { color: var(--ink); font-size: 9.5pt; }
+  .head-mini { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; border-bottom: 0.4mm solid var(--brand);
+               font-size: 8pt; color: var(--muted); }
+  .head-mini b { color: var(--brand); }
+
+  /* Titre */
+  .kicker { margin-top: 7mm; font-size: 8pt; font-weight: bold; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+  h1 { margin: 1.5mm 0 1.5mm; font-size: 23pt; line-height: 1.1; color: var(--brand); }
+  .subtitle { font-size: 11pt; color: var(--ink); margin: 0 0 1.5mm; }
+  .subtitle .dot { color: var(--accent); padding: 0 1.2mm; }
+  .chips { margin-top: 3mm; display: flex; gap: 2mm; flex-wrap: wrap; }
+  .chip { font-size: 7.8pt; padding: .8mm 2.6mm; border-radius: 10mm; background: var(--soft); color: var(--muted); }
+  .chip.ref { background: var(--brand); color: #fff; font-weight: bold; }
+  .chip.ra { background: var(--soft-accent); color: var(--accent); font-weight: bold; }
+
+  /* Bandeau chiffres clés */
+  .facts { margin-top: 6mm; display: grid; grid-template-columns: repeat(5, 1fr); border: 0.3mm solid var(--line); border-radius: 2.5mm; overflow: hidden; }
+  .fact { padding: 3mm 3mm 2.6mm; border-right: 0.3mm solid var(--line); }
+  .fact:last-child { border-right: 0; }
+  .fact .ic { width: 5.2mm; height: 5.2mm; color: var(--accent); }
+  .fact .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 1.2mm; }
+  .fact .val { font-size: 10.5pt; font-weight: bold; color: var(--brand); margin-top: .4mm; line-height: 1.2; }
+  .fact .sub { font-size: 7.4pt; color: var(--muted); }
+
+  /* Sections */
+  h2 { display: flex; align-items: center; gap: 2.2mm; font-size: 11.5pt; color: var(--brand); margin: 7mm 0 2.6mm; }
+  h2 .num { width: 6mm; height: 6mm; border-radius: 1.4mm; background: var(--brand); color: #fff; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; flex: none; }
+  h2 .rule { flex: 1; height: 0.3mm; background: var(--line); }
+  .lead { font-size: 10.6pt; padding: 3mm 4mm; background: var(--soft); border-left: 1mm solid var(--accent); border-radius: 0 2mm 2mm 0; margin: 0; }
+
+  .objs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+  .objs li { position: relative; padding-left: 6.5mm; }
+  .objs li::before { content: ""; position: absolute; left: 0; top: .9mm; width: 3.8mm; height: 3.8mm; border-radius: 50%; background: var(--soft-accent);
+                     box-shadow: inset 0 0 0 0.35mm var(--accent); }
+  .objs li::after { content: ""; position: absolute; left: 1.25mm; top: 1.75mm; width: 1.2mm; height: 2mm; border: solid var(--accent); border-width: 0 0.45mm 0.45mm 0; transform: rotate(45deg); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 3.2mm 4mm; break-inside: avoid; }
+  .card h3 { margin: 0 0 1.4mm; font-size: 9.2pt; color: var(--brand); display: flex; align-items: center; gap: 1.8mm; }
+  .card h3 svg { width: 4.4mm; height: 4.4mm; color: var(--accent); flex: none; }
+  .card p { margin: 0; }
+  .card ul { margin: .5mm 0 0; padding-left: 4mm; }
+  .card li { margin: .4mm 0; }
+
+  /* Programme */
+  .modules { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 5mm; }
+  .mod { border: 0.3mm solid var(--line); border-radius: 2.5mm; overflow: hidden; break-inside: avoid; }
+  .mod .mh { display: flex; align-items: center; gap: 2.4mm; padding: 2.2mm 3.4mm; background: var(--soft); }
+  .mod .mh .n { font-weight: bold; color: var(--accent); font-size: 12pt; min-width: 5mm; }
+  .mod .mh .t { font-weight: bold; color: var(--brand); font-size: 9.6pt; line-height: 1.2; }
+  .mod ul { margin: 0; padding: 1.8mm 3.4mm 2.2mm 7.4mm; }
+  .mod li { margin: .3mm 0; }
+  .modules { font-size: 9.2pt; line-height: 1.36; }
+  .mod.ra { border-color: var(--accent); }
+  .mod.ra .mh { background: var(--soft-accent); }
+  .badge { display: inline-block; font-size: 6.8pt; font-weight: bold; color: #fff; background: var(--accent); border-radius: 1mm; padding: .2mm 1.4mm; margin-left: 1mm; vertical-align: middle; letter-spacing: .04em; }
+
+  /* Tableau déroulé */
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; font-size: 7.4pt; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--brand); padding: 2mm 3mm; }
+  td { padding: 2.2mm 3mm; border-bottom: 0.3mm solid var(--line); vertical-align: top; }
+  tr.total td { font-weight: bold; color: var(--brand); background: var(--soft); border-bottom: 0; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.2mm; }
+  .kpis { display: flex; gap: 3mm; margin-top: 1.4mm; }
+  .kpi { flex: 1; text-align: center; background: var(--soft); border-radius: 2mm; padding: 1.6mm 1mm; }
+  .kpi b { display: block; font-size: 12pt; color: var(--brand); }
+  .kpi span { font-size: 6.8pt; color: var(--muted); }
+
+  .contact { display: flex; gap: 5mm; align-items: center; background: var(--brand); color: #fff; border-radius: 2.5mm; padding: 3.4mm 5mm; margin-top: 4mm; }
+  .contact .who { flex: 1; }
+  .contact .who b { font-size: 10pt; }
+  .contact .who span { display: block; font-size: 8pt; opacity: .8; }
+  .contact .how { font-size: 8.4pt; text-align: right; line-height: 1.6; }
+
+  .field { color: #7b8494; font-style: italic; }
+
+  /* Pied de page */
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--muted);
+          border-top: 0.3mm solid var(--line); padding-top: 2mm; }
+  .foot b { color: var(--ink); }
+  .mock { position: absolute; top: 5mm; right: 15mm; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #9aa3b1; border-radius: 1mm; padding: .5mm 2mm; }
+
+  /* Annexe */
+  .annex td { padding: 1.5mm 3mm; }
+  .annex table td:first-child { font-weight: bold; color: var(--brand); width: 32%; }
+  .annex code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; background: var(--soft); padding: 0 1mm; border-radius: .8mm; color: #9b2c12; }
+  .annex .note { font-size: 8.4pt; color: var(--muted); margin: 2mm 0 0; }
+  .tag-new { font-size: 6.6pt; font-weight: bold; color: var(--accent); border: 0.3mm solid var(--accent); border-radius: 1mm; padding: 0 1mm; margin-left: 1mm; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 14c2 .3 3.2 1.8 3.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 10.5h9M4 13.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18v2M16 18v2M7 11h4M7 14h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.6 2.6L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M5 8.5l7 1.2 7-1.2M12 9.7V14l-3.5 6.5M12 14l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 16v-4M12 16V8M16 16v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- =========================== PAGE 1 =========================== -->
+<section class="page">
+  <div class="mock">Maquette · valeurs indicatives</div>
+
+  <div class="head">
+    <div class="logo">Logo société</div>
+    <div class="org">
+      <b>Raison sociale</b><br>
+      Adresse · Code postal Ville<br>
+      Tél. · e-mail · site web<br>
+      SIRET <span class="field">n° SIRET</span> · NDA <span class="field">n° de déclaration d'activité</span>
+    </div>
+  </div>
+
+  <div class="kicker">Programme de formation</div>
+  <h1>Formation incendie</h1>
+  <p class="subtitle">Éclosion de sinistre<span class="dot">•</span>Propagation du feu<span class="dot">•</span>Classes de feu<span class="dot">•</span>Techniques d'extinction</p>
+  <div class="chips">
+    <span class="chip ref">Réf. FOR_PF</span>
+    <span class="chip ra">Pratique feu en réalité augmentée</span>
+    <span class="chip">Action de formation</span>
+    <span class="chip">Présentiel · intra-entreprise</span>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><svg class="ic"><use href="#i-clock"/></svg><div class="lbl">Durée</div><div class="val">3 h</div><div class="sub">½ journée, 9 h – 12 h</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-pin"/></svg><div class="lbl">Lieu</div><div class="val">Sur site</div><div class="sub">dans vos locaux</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-users"/></svg><div class="lbl">Effectif</div><div class="val">4 à 10</div><div class="sub">stagiaires par session</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-cal"/></svg><div class="lbl">Délai d'accès</div><div class="val">2 à 4 sem.</div><div class="sub">après accord</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-euro"/></svg><div class="lbl">Tarif</div><div class="val">Sur devis</div><div class="sub">par groupe, HT</div></div>
+  </div>
+
+  <h2><span class="num">1</span>Objectif de la formation<span class="rule"></span></h2>
+  <p class="lead">Acquérir les connaissances et les bons réflexes pour réagir efficacement et en sécurité face à un départ de feu sur son lieu de travail.</p>
+
+  <h2><span class="num">2</span>Objectifs opérationnels<span class="rule"></span></h2>
+  <ul class="objs">
+    <li>Être capable d'expliquer comment naît un incendie à partir du triangle du feu.</li>
+    <li>Être capable de décrire les modes de propagation du feu et le danger des fumées.</li>
+    <li>Être capable de reconnaître les classes de feu A, B, C, D et F.</li>
+    <li>Être capable de choisir l'extincteur adapté au feu rencontré.</li>
+    <li>Être capable de donner l'alerte et d'appliquer les consignes de sécurité de l'établissement.</li>
+    <li>Être capable de mettre en œuvre un extincteur sur un feu simulé en réalité augmentée.</li>
+  </ul>
+
+  <h2><span class="num">3</span>Public et prérequis<span class="rule"></span></h2>
+  <div class="two">
+    <div class="card">
+      <h3><svg><use href="#i-target"/></svg>Public visé</h3>
+      <p>Tout salarié de l'entreprise, en particulier les équipiers de première intervention et les personnes désignées dans les consignes de sécurité incendie.</p>
+    </div>
+    <div class="card">
+      <h3><svg><use href="#i-key"/></svg>Prérequis</h3>
+      <p>Aucun prérequis. Comprendre le français oral. Une tenue permettant de se déplacer facilement pour les exercices pratiques.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">4</span>Déroulé<span class="rule"></span></h2>
+  <table>
+    <tr><th>Session</th><th>Contenu</th><th class="r">Horaires</th><th class="r">Durée</th></tr>
+    <tr><td style="white-space:nowrap">Demi-journée 1</td><td>Modules 1 à 5 (théorie), module 6 (pratique en réalité augmentée), évaluation</td><td class="r">09:00 – 12:00</td><td class="r">3 h</td></tr>
+    <tr class="total"><td colspan="3">Durée totale de la formation</td><td class="r">3 h</td></tr>
+  </table>
+
+  <div class="foot">
+    <span><b>Programme FOR_PF</b> · Formation incendie</span>
+    <span>Version 1.0.0 – 05/12/2026</span>
+    <span>Page 1 / 2</span>
+  </div>
+</section>
+
+<!-- =========================== PAGE 2 =========================== -->
+<section class="page">
+  <div class="mock">Maquette · valeurs indicatives</div>
+
+  <div class="head-mini">
+    <span><b>Formation incendie</b> · Réf. FOR_PF</span>
+    <span>Raison sociale · NDA <span class="field">n° de déclaration d'activité</span></span>
+  </div>
+
+  <h2 style="margin-top:5mm"><span class="num">5</span>Programme de la formation<span class="rule"></span></h2>
+  <div class="modules">
+    <div class="mod">
+      <div class="mh"><span class="n">1</span><span class="t">Accueil et cadre de la formation</span></div>
+      <ul><li>Présentation des participants et de leurs attentes</li><li>Obligations de l'employeur en prévention incendie</li><li>Consignes de sécurité et plan d'évacuation de l'établissement</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mh"><span class="n">2</span><span class="t">L'éclosion d'un sinistre</span></div>
+      <ul><li>Le triangle du feu : combustible, comburant, énergie</li><li>Les causes d'incendie les plus fréquentes en entreprise</li><li>Les fumées, premier danger pour les personnes</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mh"><span class="n">3</span><span class="t">La propagation du feu</span></div>
+      <ul><li>Conduction, convection, rayonnement, projection</li><li>Le comportement des fumées dans un bâtiment</li><li>Le rôle du compartimentage et des portes coupe-feu</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mh"><span class="n">4</span><span class="t">Les classes de feu</span></div>
+      <ul><li>Feux A, B, C, D et F : exemples concrets</li><li>Les agents extincteurs : eau, eau + additif, poudre, CO₂</li><li>Lire l'étiquette d'un extincteur</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mh"><span class="n">5</span><span class="t">Les techniques d'extinction</span></div>
+      <ul><li>Étouffer, refroidir, inhiber : comment on éteint un feu</li><li>Donner l'alerte et se mettre en sécurité</li><li>Distance d'attaque et gestes d'utilisation de l'extincteur</li></ul>
+    </div>
+    <div class="mod ra">
+      <div class="mh"><span class="n">6</span><span class="t">Pratique feu en réalité augmentée <span class="badge">PRATIQUE</span></span></div>
+      <ul><li>Chaque stagiaire éteint plusieurs feux simulés de classes différentes</li><li>Retour immédiat : choix de l'extincteur, distance, efficacité</li><li>Sans flamme réelle, sans fumée, sans vidage d'extincteur</li></ul>
+    </div>
+  </div>
+
+  <h2><span class="num">6</span>Modalités<span class="rule"></span></h2>
+  <div class="grid3">
+    <div class="card">
+      <h3><svg><use href="#i-tools"/></svg>Méthodes et moyens</h3>
+      <ul><li>Apports théoriques illustrés</li><li>Démonstrations et échanges</li><li>Simulateur de feu en réalité augmentée</li><li>Support de cours remis à chaque stagiaire</li></ul>
+    </div>
+    <div class="card">
+      <h3><svg><use href="#i-check"/></svg>Évaluation</h3>
+      <ul><li>Quiz de fin de formation</li><li>Mise en situation évaluée sur simulateur</li><li>Feuille d'émargement et certificat de réalisation</li><li>Questionnaire de satisfaction</li></ul>
+    </div>
+    <div class="card">
+      <h3><svg><use href="#i-access"/></svg>Accessibilité</h3>
+      <p>Formation ouverte aux personnes en situation de handicap. Contactez notre référent handicap avant l'inscription pour étudier les adaptations possibles.</p>
+    </div>
+    <div class="card">
+      <h3><svg><use href="#i-person"/></svg>Formateur</h3>
+      <p>Formateur qualifié en prévention et sécurité incendie, formé à l'animation sur simulateur.</p>
+    </div>
+    <div class="card" style="grid-column: span 2">
+      <h3><svg><use href="#i-chart"/></svg>Indicateurs de résultats <span style="font-weight:normal;color:var(--muted);font-size:7.6pt">(année précédente)</span></h3>
+      <div class="kpis">
+        <div class="kpi"><b>— %</b><span>satisfaction</span></div>
+        <div class="kpi"><b>—</b><span>stagiaires formés</span></div>
+        <div class="kpi"><b>— %</b><span>assiduité</span></div>
+        <div class="kpi"><b>— %</b><span>réussite à l'évaluation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="who"><b>Contact et référent handicap</b><span>Nom du responsable pédagogique · fonction</span></div>
+    <div class="how">e-mail<br>téléphone</div>
+  </div>
+
+  <div class="foot">
+    <span><b>Programme FOR_PF</b> · Formation incendie</span>
+    <span>Version 1.0.0 – 05/12/2026</span>
+    <span>Page 2 / 2</span>
+  </div>
+</section>
+
+<!-- =========================== ANNEXE =========================== -->
+<section class="page annex">
+  <div class="mock">Annexe développeur · non imprimée</div>
+  <div class="head-mini">
+    <span><b>Annexe – d'où vient chaque bloc</b> · modèle « Programme de formation »</span>
+    <span>Issue Evarisk/dolimeet#1071</span>
+  </div>
+
+  <h2 style="margin-top:5mm"><span class="num">A</span>Correspondance avec Dolibarr / DoliMeet<span class="rule"></span></h2>
+  <table>
+    <tr><th>Bloc du PDF</th><th>Source</th></tr>
+    <tr><td>En-tête organisme</td><td>Logo et coordonnées de la société (<code>$mysoc</code>), SIRET <code>idprof2</code>, NDA <code>MAIN_INFO_SOCIETE_TRAINING_ORGANIZATION_NUMBER</code></td></tr>
+    <tr><td>Titre, sous-titre, réf.</td><td>Libellé du service, découpé sur la première parenthèse ; réf. du service</td></tr>
+    <tr><td>Pastilles</td><td>Type de formation (<code>c_trainingsession_type</code>), modalité, mention « réalité augmentée » libre</td></tr>
+    <tr><td>Durée et horaires</td><td>Somme des sessions modèles du service (<code>model = 1</code>, <code>fk_element</code> = service) ; horaires <code>DOLIMEET_TRAININGSESSION_*_HOUR</code></td></tr>
+    <tr><td>Lieu, effectif, délai d'accès</td><td>Champs supplémentaires du service <span class="tag-new">NOUVEAU</span></td></tr>
+    <tr><td>Tarif</td><td>Prix de vente du service, ou « Sur devis » si le prix est nul</td></tr>
+    <tr><td>Objectif de la formation</td><td>Champ supplémentaire HTML <span class="tag-new">NOUVEAU</span></td></tr>
+    <tr><td>Objectifs opérationnels</td><td>Champ supplémentaire HTML, une ligne « Être capable de… » par objectif <span class="tag-new">NOUVEAU</span></td></tr>
+    <tr><td>Public visé, prérequis</td><td>Champs supplémentaires HTML <span class="tag-new">NOUVEAU</span></td></tr>
+    <tr><td>Programme de la formation</td><td>Champ <code>syllabus</code> existant : un titre par module, une liste de points par module (structure de l'exemple de Laurent)</td></tr>
+    <tr><td>Déroulé</td><td>Une ligne par session modèle : libellé, contenu, horaires, durée ; total calculé</td></tr>
+    <tr><td>Méthodes, évaluation, accessibilité, formateur</td><td>Champs supplémentaires HTML <span class="tag-new">NOUVEAU</span>, pré-remplis par le service de formation d'exemple</td></tr>
+    <tr><td>Indicateurs de résultats</td><td>Calculés par DoliMeet sur l'année précédente : enquêtes de satisfaction, stagiaires des sessions, taux d'assiduité</td></tr>
+    <tr><td>Contact et référent handicap</td><td>Responsable du dispensateur de formation <code>DOLIMEET_SESSION_TRAINER_RESPONSIBLE</code></td></tr>
+    <tr><td>Version du programme</td><td>Version et date de dernière modification du service (comme « Version 1.2.0-20260623 » dans l'exemple)</td></tr>
+  </table>
+
+  <h2><span class="num">B</span>Règles de mise en page<span class="rule"></span></h2>
+  <div class="two">
+    <div class="card">
+      <h3><svg><use href="#i-check"/></svg>Rendu</h3>
+      <ul><li>A4, deux pages maximum, couleur de la société en réglage</li><li>Un bloc ne se coupe jamais en bas de page</li><li>HTML des champs rendu avec listes et gras</li><li>En-tête complet en page 1, bandeau réduit ensuite</li></ul>
+    </div>
+    <div class="card">
+      <h3><svg><use href="#i-key"/></svg>Contrôles à la génération</h3>
+      <ul><li>Un champ Qualiopi vide affiche une alerte (comme <code>ErrorSyllabus</code>) au lieu d'un bloc vide</li><li>Le total des sessions modèles doit égaler la durée du service</li><li>Bloc « Indicateurs » masqué tant qu'il n'y a aucune donnée</li></ul>
+    </div>
+  </div>
+  <p class="note">Les valeurs des pages 1 et 2 (durée, effectif, délai, contenus) sont indicatives : elles viendront de la fiche du service FOR_PF.</p>
+
+  <div class="foot">
+    <span><b>Annexe développeur</b></span>
+    <span>Maquette du 05/12/2026</span>
+    <span>Page A</span>
+  </div>
+</section>
+
+</body>
+</html>
